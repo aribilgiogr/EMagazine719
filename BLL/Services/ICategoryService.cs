@@ -9,6 +9,7 @@ namespace BLL.Services
         EditCategoryDto? GetForEdit(int id);
         Task<Reply> UpdateAsync(int id, EditCategoryDto editCategory);
         Task<Reply> DeleteAsync(int id);
+        Task<Reply> ToggleAsync(int id);
         IEnumerable<CategoryDto> GetList(bool justActive = true);
     }
 }

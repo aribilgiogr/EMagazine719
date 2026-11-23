@@ -66,8 +66,22 @@ namespace BLL.Services
                 Id = x.Id,
                 Name = x.Name,
                 Description = x.Description,
-                PostCount = x.Posts.Count
+                PostCount = x.Posts.Count,
+                Active = x.Active
             });
+        }
+
+        public async Task<Reply> ToggleAsync(int id)
+        {
+            var repo = unitOfWork.GetRepository<Category>();
+            var category = await repo.Query().FirstOrDefaultAsync(x => x.Id == id);
+            if (category != null)
+            {
+                category.Active = !category.Active;
+                repo.UpdateOne(category);
+                return await unitOfWork.CommitAsync();
+            }
+            return Reply.Fail("Category not found!");
         }
 
         public async Task<Reply> UpdateAsync(int id, EditCategoryDto editCategory)
