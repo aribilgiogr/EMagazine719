@@ -14,6 +14,7 @@ namespace BLL
 
             // Servisler
             services.AddScoped<ICategoryService, CategoryService>();
+            services.AddScoped<IUserService, UserService>();
 
             return services;
         }
